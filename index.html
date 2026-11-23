@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio</title>
+
+    <!-- Terapkan tema tersimpan sebelum halaman tampil (hindari kedip) -->
+    <script>
+      (function () {
+        var tema = null;
+        try {
+          tema = localStorage.getItem("tema");
+        } catch (e) {}
+        if (!tema) {
+          tema =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        }
+        document.documentElement.setAttribute("data-bs-theme", tema);
+      })();
+    </script>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #7b5cf0, #3b5bf5);
+        min-height: 100vh;
+      }
+      [data-bs-theme="dark"] body {
+        background: linear-gradient(135deg, #1b1740, #10204f);
+      }
+      /* ===== Responsif: mobile-first ===== */
+
+      /* Mobile (< 576px): layar penuh, tanpa margin & sudut membulat */
+      .page-wrap {
+        width: 100%;
+        margin: 0 auto;
+        border-radius: 0;
+      }
+      .hero-title {
+        font-size: clamp(1.5rem, 6vw, 2.25rem);
+        line-height: 1.25;
+      }
+      .hero-img {
+        max-height: 220px;
+        width: auto;
+        max-width: 100%;
+        object-fit: cover;
+      }
+      .project-img {
+        height: 180px;
+        object-fit: cover;
+      }
+      #header,
+      #biodata,
+      #portofolio {
+        scroll-margin-top: 70px;
+      }
+
+      /* Mobile besar (>= 576px) */
+      @media (min-width: 576px) {
+        .hero-img {
+          max-height: 260px;
+        }
+        .project-img {
+          height: 200px;
+        }
+      }
+
+      /* Tablet (>= 768px) */
+      @media (min-width: 768px) {
+        .page-wrap {
+          max-width: 720px;
+          margin: 1rem auto;
+          border-radius: 0.75rem;
+        }
+        .hero-img {
+          max-height: 300px;
+        }
+        .project-img {
+          height: 200px;
+        }
+      }
+
+      /* Desktop (>= 992px) */
+      @media (min-width: 992px) {
+        .page-wrap {
+          max-width: 960px;
+          margin: 1.5rem auto;
+        }
+        .hero-img {
+          max-height: 340px;
+        }
+        .project-img {
+          height: 210px;
+        }
+      }
+
+      /* Desktop lebar (>= 1400px) */
+      @media (min-width: 1400px) {
+        .page-wrap {
+          max-width: 1140px;
+        }
+        .hero-img {
+          max-height: 380px;
+        }
+        .project-img {
+          height: 230px;
+        }
+      }
+      .footer-icon {
+        font-size: 1.4rem;
+        color: var(--bs-secondary-color);
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+      .footer-icon:hover {
+        color: var(--bs-primary);
+        transform: translateY(-2px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap bg-body shadow overflow-hidden">
+      <!-- Navbar -->
+      <nav
+        class="navbar navbar-expand-md bg-primary sticky-top"
+        data-bs-theme="dark"
+      >
+        <div class="container-fluid px-3 px-md-4">
+          <a
+            class="navbar-brand d-flex align-items-center"
+            href="https://eduwork.id/"
+          >
+            <img src="image/eduwork.png" alt="Eduwork" height="32" />
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuUtama"
+            aria-controls="menuUtama"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="menuUtama">
+            <ul class="navbar-nav ms-auto align-items-md-center">
+              <li class="nav-item">
+                <a class="nav-link fw-semibold" href="#header">Header</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-semibold" href="#biodata">Biodata</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link fw-semibold" href="#portofolio"
+                  >Portofolio</a
+                >
+              </li>
+              <li class="nav-item ms-md-2">
+                <button
+                  id="tombolTema"
+                  type="button"
+                  class="btn btn-sm btn-outline-light"
+                  aria-label="Ganti mode terang/gelap"
+                >
+                  <i class="bi bi-moon-stars-fill"></i>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="px-3 px-md-4 px-lg-5">
+        <!-- Header / Hero -->
+        <section id="header" class="py-4 py-md-5">
+          <div class="row align-items-center g-3 g-md-4">
+            <div class="col-md-6 order-2 order-md-1 text-center text-md-start">
+              <h1 class="fw-bold hero-title">Selamat Datang di Website Saya</h1>
+              <p class="text-secondary">
+                Ini adalah Portofolio saya, untuk kenal lebih lanjut silahkan di
+                klik tombol di bawah ini.
+              </p>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#modalTentang"
+              >
+                Pelajari Lebih Lanjut <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+
+            <div class="col-md-6 order-1 order-md-2 text-center text-md-end">
+              <img
+                src="/image/profile.jpg"
+                alt="Gambar Profil"
+                class="img-fluid rounded-4 hero-img"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="biodata" class="py-4 py-md-5">
+          <div class="text-center mb-4">
+            <h2 class="fw-bold fs-4 text-primary">About Me</h2>
+            <p class="text-secondary small mb-0">
+              A brief introduction about myself
+            </p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-person-fill text-primary me-1"></i>
+                <strong>Full Name:</strong> Husni Fauzi
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-mortarboard-fill text-primary me-1"></i>
+                <strong>Education:</strong> S1 Manajemen SDM
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-briefcase-fill text-primary me-1"></i>
+                <strong>Pekerjaan:</strong> Customer Relation Executive
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-envelope-fill text-primary me-1"></i>
+                <strong>Contact:</strong>
+                <a
+                  href="mailto:husni.fauzii96@gmail.com"
+                  class="text-body text-decoration-none text-break"
+                  >husni.fauzii96@gmail.com</a
+                >
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-controller text-primary me-1"></i>
+                <strong>Hobi:</strong> Game, Coding
+              </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="bg-body-tertiary rounded-3 p-3 text-center h-100">
+                <i class="bi bi-geo-alt-fill text-primary me-1"></i>
+                <strong>Alamat:</strong> Jakarta
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Social Media -->
+        <section id="portofolio" class="py-4 py-md-5">
+          <h2 class="fw-bold fs-4 text-primary text-center mb-4">
+            Social Media
+          </h2>
+
+          <!-- 1 kolom di mobile, 2 di tablet, 3 di desktop; item ganjil dipusatkan -->
+          <div class="row g-3 justify-content-center">
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9 bg-body-tertiary">
+                  <img
+                    src="/image/instagram.png"
+                    class="card-img-top object-fit-contain p-2"
+                    alt="Instagram"
+                  />
+                </div>
+
+                <div class="card-body text-center">
+                  <h3 class="card-title h5">
+                    <i class="bi bi-instagram me-1"></i> Instagram
+                  </h3>
+                  <a
+                    href="https://www.instagram.com/baus_bcde"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-outline-primary btn-sm"
+                    >Follow me on Instagram!</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9 bg-body-tertiary">
+                  <img
+                    src="/image/linked.in.png"
+                    class="card-img-top object-fit-contain p-2"
+                    alt="LinkedIn"
+                  />
+                </div>
+                <div class="card-body text-center">
+                  <h3 class="card-title h5">
+                    <i class="bi bi-linkedin me-1"></i> LinkedIn
+                  </h3>
+                  <a
+                    href="https://www.linkedin.com/in/husni-fauzi"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-outline-primary btn-sm"
+                    >Connect with me on LinkedIn!</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="card h-100 shadow-sm">
+                <div class="ratio ratio-16x9 bg-body-tertiary">
+                  <img
+                    src="/image/threads.png"
+                    class="card-img-top object-fit-contain p-2"
+                    alt="Threads"
+                  />
+                </div>
+                <div class="card-body text-center">
+                  <h3 class="card-title h5">
+                    <i class="bi bi-threads me-1"></i> Threads
+                  </h3>
+                  <a
+                    href="https://www.threads.net/@baus_bcde"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-outline-primary btn-sm"
+                    >Follow me on Threads!</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="bg-body-tertiary border-top py-4">
+        <div class="container text-center">
+          <div
+            class="d-flex flex-wrap justify-content-center gap-3 gap-md-4 mb-3"
+          >
+            <a
+              href="https://www.instagram.com/baus_bcde"
+              target="_blank"
+              rel="noopener"
+              class="footer-icon"
+              aria-label="Instagram"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a
+              href="https://www.linkedin.com/in/husni-fauzi"
+              target="_blank"
+              rel="noopener"
+              class="footer-icon"
+              aria-label="LinkedIn"
+              ><i class="bi bi-linkedin"></i
+            ></a>
+            <a
+              href="https://www.threads.net/@baus_bcde"
+              target="_blank"
+              rel="noopener"
+              class="footer-icon"
+              aria-label="Threads"
+              ><i class="bi bi-threads"></i
+            ></a>
+            <a
+              href="mailto:husni.fauzii96@gmail.com"
+              class="footer-icon"
+              aria-label="Email"
+              ><i class="bi bi-envelope-fill"></i
+            ></a>
+          </div>
+
+          <p class="text-secondary small mb-1">
+            &copy; <span id="tahun">2024</span> Fauzi. All Rights Reserved.
+          </p>
+          <a href="#header" class="small text-decoration-none">
+            <i class="bi bi-arrow-up-circle me-1"></i>Kembali ke atas
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Modal: Tentang Saya -->
+    <div
+      class="modal fade"
+      id="modalTentang"
+      tabindex="-1"
+      aria-labelledby="judulModalTentang"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judulModalTentang">
+              <i class="bi bi-person-circle text-primary me-2"></i>Tentang Saya
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="text-center mb-3">
+              <img
+                src="/image/profile.jpg"
+                alt="Husni Fauzi"
+                class="rounded-circle border border-3 border-primary"
+                style="width: 110px; height: 110px; object-fit: cover"
+              />
+            </div>
+
+            <p class="text-center">
+              Halo, saya <strong>Husni Fauzi</strong>, Customer Relation
+              Executive lulusan S1 Manajemen SDM yang berdomisili di Jakarta.
+            </p>
+
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item bg-transparent">
+                <i class="bi bi-controller text-primary me-2"></i>Hobi: Game dan
+                Coding
+              </li>
+              <li class="list-group-item bg-transparent">
+                <i class="bi bi-envelope-fill text-primary me-2"></i
+                >husni.fauzii96@gmail.com
+              </li>
+              <li class="list-group-item bg-transparent">
+                <i class="bi bi-geo-alt-fill text-primary me-2"></i>Jakarta
+              </li>
+            </ul>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-outline-secondary btn-sm"
+              data-bs-dismiss="modal"
+            >
+              Tutup
+            </button>
+            <a
+              href="#biodata"
+              class="btn btn-primary btn-sm"
+              data-bs-dismiss="modal"
+            >
+              Lihat Biodata <i class="bi bi-arrow-down ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Tahun otomatis di footer
+      document.getElementById("tahun").textContent = new Date().getFullYear();
+
+      // Toggle mode terang/gelap
+      var html = document.documentElement;
+      var tombol = document.getElementById("tombolTema");
+      var ikon = tombol.querySelector("i");
+
+      function perbaruiIkon() {
+        var gelap = html.getAttribute("data-bs-theme") === "dark";
+        ikon.className = gelap ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+      }
+      perbaruiIkon();
+
+      tombol.addEventListener("click", function () {
+        var baru =
+          html.getAttribute("data-bs-theme") === "dark" ? "light" : "dark";
+        html.setAttribute("data-bs-theme", baru);
+        try {
+          localStorage.setItem("tema", baru);
+        } catch (e) {}
+        perbaruiIkon();
+      });
+    </script>
+  </body>
+</html>
